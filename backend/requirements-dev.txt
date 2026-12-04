@@ -3,5 +3,5 @@
 pytest==9.2.0
 httpx==0.29.0
 # starlette>=1.0's TestClient requires httpx2 (successor test-client backend).
-httpx2==2.17.0
+httpx2==2.17.1
 ruff==0.17.6
