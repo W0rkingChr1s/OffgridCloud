@@ -30,11 +30,11 @@ KEY_FPR="0168C7AB77721656904811AE904F61E7F4F1C2A1"
 REPO="https://pkg.net-merge.org"
 # Pinned release. Bumped by scripts/netmerge-bump.sh (weekly via the
 # "net-merge update" workflow, which opens a PR): version + tarball SHA-256s.
-NM_VERSION="0.3.6"
+NM_VERSION="0.4.2"
 declare -A NM_SHA256=(
-  [x86_64]="6cd0f248a7c78b423e19e9df2b4c44244a74fd0b55554c24e2f536d1927e5d78"
-  [aarch64]="da6591c37adc2c9e6548cb40e8b3aa3376d84f3c2d2caf926a91a03ecf0c175f"
-  [armv7l]="4d0b5f6266a50888737a8ec30f8f18a1098b8d9065083aa19206acf0fbaa8a71"
+  [x86_64]="6db7aa15d85a7ee7fb4eb26d55f6e19a22c61843cd31f18770736291016bd162"
+  [aarch64]="46ae8775a192fcab046e540e18050b7976a05c3fb4834d1d5cbd7bd875af6fd2"
+  [armv7l]="7a76c53c9170b1bd3368747b2359611df13dc2829da324016f086fc08ae99438"
 )
 
 while [[ $# -gt 0 ]]; do
