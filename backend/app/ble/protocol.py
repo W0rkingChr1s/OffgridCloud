@@ -133,7 +133,9 @@ def encode(value: Any) -> bytes:
 
 def decode_map(data: bytes) -> dict[str, Any]:
     try:
-        value = cbor2.loads(data)
+        # The protocol uses no tags (§7.1). Shared references could expand
+        # exponentially (GHSA-99m7-8jhv-5j97).
+        value = cbor2.loads(data, value_sharing=False)
     except Exception as exc:  # cbor2 raises several types for bad input
         raise CborError(f"Ungültiges CBOR: {exc}") from None
     if not isinstance(value, dict) or not all(isinstance(k, str) for k in value):

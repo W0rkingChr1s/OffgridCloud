@@ -6,6 +6,10 @@ Alle nennenswerten Änderungen an OffgridCloud. Die neueste Version steht oben.
 
 ## [Unreleased]
 
+### 🔒 Sicherheit
+
+- **Bluetooth: Schutz vor präparierten Nachrichten:** `cbor2` 6.4.0 behebt zwei Schwachstellen, mit denen kleine CBOR-Nachrichten viel Rechenzeit oder Speicher binden konnten (GHSA-rhh2-gg8m-rp6j, GHSA-99m7-8jhv-5j97). Geteilte Verweise, die das Protokoll nicht benutzt, weist die Box jetzt ab.
+
 ## [0.11.1] – 2026-11-01
 
 Bugfix-Release: Das One-Click-Update aus dem Portal lief nicht immer bis zum Ende durch. Danach fehlte unter anderem Bluetooth nach dem nächsten Neustart. **Wichtig:** Das Update auf 0.11.1 selbst läuft noch mit dem alten Update-Skript. Am sichersten per SSH: `sudo /opt/offgridcloud/src/deploy/update.sh`.

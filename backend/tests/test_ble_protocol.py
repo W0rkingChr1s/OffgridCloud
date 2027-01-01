@@ -73,6 +73,12 @@ def test_decode_map_rejects_non_maps():
         protocol.decode_map(protocol.encode({1: 2}))
 
 
+def test_decode_map_rejects_shared_references():
+    # {"a": 28([1]), "b": 29(0)}: "b" points at the list in "a".
+    with pytest.raises(protocol.CborError):
+        protocol.decode_map(bytes.fromhex("a26161d81c81016162d81d00"))
+
+
 def test_psk_vector():
     v = VECTORS["pairing_code"]
     secret, box_pk = bytes.fromhex(v["secret"]), bytes.fromhex(v["box_static_public"])
