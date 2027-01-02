@@ -9,6 +9,7 @@ Alle nennenswerten Änderungen an OffgridCloud. Die neueste Version steht oben.
 ### 🔒 Sicherheit
 
 - **Bluetooth: Schutz vor präparierten Nachrichten:** `cbor2` 6.4.0 behebt zwei Schwachstellen, mit denen kleine CBOR-Nachrichten viel Rechenzeit oder Speicher binden konnten (GHSA-rhh2-gg8m-rp6j, GHSA-99m7-8jhv-5j97). Geteilte Verweise, die das Protokoll nicht benutzt, weist die Box jetzt ab.
+- **Vorschaubilder: Schutz vor präparierten Bilddateien:** Pillow 13.1.0 schließt eine kritische und mehrere schwere Lücken beim Öffnen und Verkleinern von Bildern (u. a. GHSA-w37m-hjfq-wvq4, CVE-2026-142585, CVE-2026-137940).
 
 ## [0.11.1] – 2026-11-01
 

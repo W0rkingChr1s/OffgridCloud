@@ -1,23 +1,25 @@
-fastapi==0.170.9
+fastapi==0.170.10
 # starlette is pulled in by fastapi; pin to >=1.3.1 to clear PYSEC-2026-161 and
 # related CVEs (all <0.47.2/<1.3.1 are vulnerable). fastapi 0.141.1 allows starlette>=0.46.0.
 starlette==1.11.2
 uvicorn[standard]==0.58.0
 sqlalchemy==2.1.10
 pydantic==2.14.4
-pydantic-settings==2.16.4
+pydantic-settings==2.17.0
 # python-multipart <0.0.22 is vulnerable to PYSEC-2026-3036/3037/3038/3039/3040/1852.
 python-multipart==0.0.37
 # pyjwt <2.12.0 is vulnerable to PYSEC-2026-175/176/177/178/179.
 # pyjwt <2.15.0 is additionally vulnerable to GHSA-42vr-xj54-vc7v (unauthenticated
 # RecursionError DoS in PyJWKClient.get_signing_key_from_jwt pre-verification parse).
-pyjwt==2.15.1
+pyjwt==2.16.0
 bcrypt==5.1.0
 # Bumped from 44.0.0: webauthn requires cryptography>=45 (Fernet API unchanged).
 # cryptography <50.0.0 is vulnerable to CVE-2026-69247.
 cryptography==51.0.1
-# pillow <12.1.1 is vulnerable to multiple PYSEC-2026 advisories (image parsing).
-pillow==13.0.0
+# pillow <13.1.0 is vulnerable to GHSA-w37m-hjfq-wvq4 (critical, IPTC/TIFF size mismatch),
+# CVE-2026-142585 (heap overflow when resampling), CVE-2026-137940 and further
+# image-parsing advisories. Reached here: app/thumbnails.py opens uploaded images.
+pillow==13.1.0
 # webauthn 3.0.0: rejects malformed CBOR containing duplicate keys during
 # response verification. No breaking API changes vs 2.8.0.
 # 3.0.1: verify_registration_response() also rejects attestation statement
